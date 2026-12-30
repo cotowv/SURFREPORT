@@ -842,12 +842,15 @@ const CARD=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","
 const arr=d=>`<svg class="arr" viewBox="0 0 16 16" style="transform:rotate(${(d+180)%360}deg)" aria-hidden="true"><path d="M8 1l5 13-5-3-5 3z" fill="currentColor"/></svg>`;
 const dn=(k,long)=>{const [y,m,d]=D.w[0].daily.time[k].split("-");const o=new Date(+y,m-1,+d);return o.toLocaleDateString("es-CL",long?{weekday:"long",day:"numeric",month:"long"}:{weekday:"short",day:"numeric"}).replace(".","").replace(",","")};
 const hh=h=>String(h%24).padStart(2,"0")+":00";
-const lit=h=>{const d=D.w[0].daily,k=h/24|0,a=+d.sunrise[k].slice(11,13),b=+d.sunset[k].slice(11,13);return h%24>=a&&h%24<=b};
+const lit=h=>{const d=D.w[0].daily,k=h/24|0,a=+d.sunrise[k].slice(11,13),b=+d.sunset[k].slice(11,13);return h%24>a&&h%24<=b};
 function recalc(){F=SP.map(s=>Array.from({length:168},(_,h)=>calc(s,h)));
   SP.forEach((s,i)=>{s.day=Array.from({length:7},(_,k)=>{let b=null;for(let h=k*24;h<k*24+24;h++)if(F[i][h]&&lit(h)&&h>=NOW&&(!b||F[i][h].sc>b.sc))b={sc:F[i][h].sc,h};return b})})}
 
 // ---------- datos ----------
-const chunk=async(url)=>{const r=await fetch(url);const j=await r.json();if(!r.ok||j.error)throw Error(j.reason||"HTTP "+r.status);return Array.isArray(j)?j:[j]};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const chunk=async url=>{const host=new URL(url).host;let err;for(const w of [0,1500,4000]){await wait(w);let r;
+  try{r=await fetch(url);const j=await r.json();if(r.ok&&!j.error)return Array.isArray(j)?j:[j];err=Error(host+": "+(j.reason||"error "+r.status))}catch(e){err=Error(host+": "+(r?"respuesta inválida":"el navegador no pudo conectarse"))}
+  if(r&&r.status>=400&&r.status<500)break}throw err};
 const GLA=[],GLO=[];for(let a=-31.75;a>=-36.8;a-=.5)GLA.push(a);for(let o=-75.25;o<=-71.2;o+=.5)GLO.push(o);
 const GP=GLA.flatMap(a=>GLO.map(o=>[a,o]));
 const q=(host,pts,v,x="")=>`https://${host}.open-meteo.com/v1/${host=="api"?"forecast":"marine"}?latitude=${pts.map(p=>p[0])}&longitude=${pts.map(p=>p[1])}&hourly=${v}&timezone=America%2FSantiago&forecast_days=7${x}`;
@@ -861,7 +864,7 @@ async function get(force){
       chunk(q("api",pts,"wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m,weather_code","&daily=sunrise,sunset&wind_speed_unit=kmh"))]);
     D={m,w};stamp=Date.now();save("cache",{at:stamp,day:today(),D})}
   catch(e){if(c&&c.day==today()){D=c.D;stamp=c.at;warn="Sin conexión con el servidor. Estás viendo datos guardados."}
-    else if(!D){$("side").innerHTML='<div class="msg"><h2>No pude traer el pronóstico</h2><p>Esta app consulta Open-Meteo en vivo. Si la abriste en una vista previa, descarga el archivo y ábrelo en Chrome, Safari o Edge con internet.</p><p class="sub" id="er"></p></div>';$("er").textContent=String(e.message);return}
+    else if(!D){$("side").innerHTML='<div class="msg"><h2>No pude traer el pronóstico</h2><p>Lo intenté tres veces. Si tienes un bloqueador de anuncios o una VPN, desactívalo para esta página. En una red de empresa, prueba con los datos del celular. En una vista previa de archivo tampoco carga.</p><p class="sub" id="er"></p><button class="back" id="again" style="margin:12px 0 0">Reintentar</button></div>';$("er").textContent=e.message;$("again").onclick=()=>{$("side").innerHTML='<div class="msg">Cargando pronóstico de 51 spots…</div>';get(true)};return}
     else warn="No se pudo actualizar. Se mantienen los datos anteriores."}
   S.warn=warn;setNow();if(!S.init){S.h=NOW;S.init=1}
   $("hr").value=S.h;recalc();render(true);
@@ -872,12 +875,11 @@ async function get(force){
 const map=L.map("map",{zoomControl:false,zoomSnap:.25,maxZoom:17}).fitBounds([[-36.25,-72.95],[-32.05,-71.35]]);
 L.control.zoom({position:"topleft"}).addTo(map);
 const dark=matchMedia("(prefers-color-scheme:dark)");
-const at='&copy; OpenStreetMap, CARTO | Datos: <a href="https://open-meteo.com">Open-Meteo</a>';
-const base=L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/${dark.matches?"dark_all":"voyager"}/{z}/{x}/{y}{r}.png`,{attribution:at,maxZoom:19});
+const base=L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${dark.matches?"Dark":"Light"}_Gray_Base/MapServer/tile/{z}/{y}/{x}`,{attribution:"Mapa: Esri, HERE, Garmin, OpenStreetMap | Datos: <a href='https://open-meteo.com'>Open-Meteo</a>",maxNativeZoom:16,maxZoom:18});
 const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{attribution:"Imagen: Esri, Maxar | Datos: Open-Meteo",maxZoom:18});
 (S.sat?sat:base).addTo(map);
 const cv=["fld","par"].map((n,i)=>{map.createPane(n).style.zIndex=250+i*10;map.getPane(n).style.pointerEvents="none";const c=document.createElement("canvas");map.getPane(n).append(c);return c});
-const mk=SP.map(s=>L.marker([s.lat,s.lon],{keyboard:false}).addTo(map).on("click",()=>pick(s.i)).bindTooltip("",{direction:"right",offset:[8,0]}));
+const mk=SP.map(s=>L.marker([s.lat,s.lon],{keyboard:false,icon:L.divIcon({className:"",iconSize:[14,14],html:'<div class="pin r0" style="width:14px;height:14px"></div>'})}).addTo(map).on("click",()=>pick(s.i)).bindTooltip("",{direction:"right",offset:[8,0]}));
 function pins(){const z=map.getZoom();SP.forEach((s,i)=>{const c=F[i]?.[S.h];if(!c)return;const sel=S.sel==i,k=z>=9.5||sel?30:c.sc>=6?18:14;
   mk[i].setIcon(L.divIcon({className:"",iconSize:[k,k],html:`<div class="pin ${cls(c.sc)}${sel?" sel":""}" style="width:${k}px;height:${k}px">${k==30?Math.round(c.sc):""}</div>`})).setZIndexOffset(sel?1e4:c.sc*100).setTooltipContent(`<b>${s.n}</b><br>${lab(c.sc)}, ${rng(c.hb)}`)})}
 const RAMP={h:[[0,"#d9f0ee"],[1,"#8fd0cf"],[2,"#3fa3a8"],[3,"#14747d"],[4,"#5b4a8a"],[6,"#a12b6b"]],p:[[5,"#e6efe9"],[8,"#a7d3c6"],[11,"#4c9fa6"],[14,"#22618f"],[18,"#4a2a7a"]],w:[[0,"#eef4ee"],[12,"#b9dcc4"],[25,"#f0cf72"],[40,"#e27b3c"],[60,"#a62a33"]]};
