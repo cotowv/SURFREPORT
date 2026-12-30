@@ -701,6 +701,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);min
 .leg i{display:block;height:8px;border-radius:4px;margin:3px 0}.leg div{display:flex;justify-content:space-between}
 .pin{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px #0007;display:grid;place-items:center;font:700 13px Archivo,Arial,sans-serif}
 .pin.sel{outline:3px solid var(--hot);outline-offset:1px}
+.tn{position:absolute;left:0;top:0;white-space:nowrap;font:600 13px/18px Archivo,Arial,sans-serif;color:#1c2422;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 5px #fff}.tn.sp{font-weight:750;color:#0a3d8f}.sat .tn{color:#fff;text-shadow:0 0 2px #000,0 0 3px #000,0 0 5px #000}.sat .tn.sp{color:#bfe0ff}
 #side{overflow:auto;padding:16px 18px 40px}
 .msg{background:var(--soft);padding:12px 14px;border-radius:8px;margin-bottom:14px}
 .best{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 22px}
@@ -871,7 +872,7 @@ async function get(force){
     G={h:a.map(x=>x.hourly.wave_height),d:a.map(x=>x.hourly.wave_direction),p:a.map(x=>x.hourly.wave_period),w:b.map(x=>x.hourly.wind_speed_10m),wd:b.map(x=>x.hourly.wind_direction_10m)};field()}}catch(e){$("leg").textContent="La capa de color no está disponible; los spots sí."}}
 
 // ---------- mapa ----------
-const map=L.map("map",{zoomControl:false,zoomSnap:.25,maxZoom:17}).fitBounds([[-36.25,-72.9],[-32.05,-70.9]]);
+const map=L.map("map",{zoomControl:false,zoomSnap:.25,maxZoom:17}).fitBounds([[-36.25,-72.9],[-32.05,-70.9]],{paddingBottomRight:[0,84]});
 L.control.zoom({position:"topleft"}).addTo(map);
 const esri=(n,o)=>L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`,{maxNativeZoom:16,maxZoom:18,...o});
 const om=" | Datos: <a href='https://open-meteo.com'>Open-Meteo</a>";
@@ -883,6 +884,15 @@ const cv=["fld","par"].map((n,i)=>{map.createPane(n).style.zIndex=250+i*10;map.g
 const mk=SP.map(s=>L.marker([s.lat,s.lon],{keyboard:false,icon:L.divIcon({className:"",iconSize:[14,14],html:'<div class="pin r0" style="width:14px;height:14px"></div>'})}).addTo(map).on("click",()=>pick(s.i)).bindTooltip("",{direction:"right",offset:[8,0]}));
 function pins(){const z=map.getZoom();SP.forEach((s,i)=>{const c=F[i]?.[S.h];if(!c)return;const sel=S.sel==i,k=z>=9.5||sel?30:c.sc>=6?18:14;
   mk[i].setIcon(L.divIcon({className:"",iconSize:[k,k],html:`<div class="pin ${cls(c.sc)}${sel?" sel":""}" style="width:${k}px;height:${k}px">${k==30?Math.round(c.sc):""}</div>`})).setZIndexOffset(sel?1e4:c.sc*100).setTooltipContent(`<b>${s.n}</b><br>${lab(c.sc)}, ${rng(c.hb)}`)})}
+// Pueblos y ciudades: nombre, lat, lon, nivel de zoom desde el que el propio mapa ya lo rotula. En orden de prioridad.
+const TOWN=[["Santiago",-33.45,-70.66,0],["Valparaíso",-33.04,-71.63,0],["Rancagua",-34.17,-70.74,0],["Talca",-35.43,-71.67,0],["Curicó",-34.98,-71.24,0],
+["San Antonio",-33.595,-71.607,8],["Constitución",-35.333,-72.412,8],["Pichilemu",-34.383,-72,10],["Cobquecura",-36.133,-72.794,10],["Pichidangui",-32.14,-71.529,12],["Papudo",-32.508,-71.444,10],["Matanzas",-33.961,-71.873,13],["Curanipe",-35.845,-72.634,12],["Iloca",-34.943,-72.186,13],["Algarrobo",-33.37,-71.677,10],["Maitencillo",-32.66,-71.438,12],["Viña del Mar",-33.025,-71.552,9],["Concón",-32.922,-71.516,10],["Quintero",-32.786,-71.532,9],["Bucalemu",-34.643,-72.037,13],["Buchupureo",-36.074,-72.777,13],["Chanco",-35.737,-72.533,10],["Pelluhue",-35.815,-72.576,10],["Navidad",-33.955,-71.832,10],["Los Vilos",-31.913,-71.5,9],["Los Molles",-32.234,-71.513,12],["La Ligua",-32.452,-71.231,9],["Zapallar",-32.554,-71.458,11],["Puchuncaví",-32.726,-71.415,10],["Cachagua",-32.58,-71.452,11],["Pichicuy",-32.341,-71.456,12],["Longotoma",-32.384,-71.363,12],["Horcón",-32.717,-71.49,12],["Reñaca",-32.983,-71.544,12],["Quintay",-33.195,-71.696,12],["Casablanca",-33.317,-71.403,10],["Tunquén",-33.265,-71.646,13],["El Quisco",-33.398,-71.694,10],["Isla Negra",-33.44,-71.673,12],["El Tabo",-33.455,-71.667,10],["Las Cruces",-33.495,-71.624,11],["Cartagena",-33.554,-71.608,10],["Santo Domingo",-33.636,-71.627,10],["Melipilla",-33.689,-71.215,9],["Rapel",-33.944,-71.737,12],["Pupuya",-34.004,-71.853,13],["Litueche",-34.117,-71.726,10],["Puertecillo",-34.08,-71.938,13],["Marchigüe",-34.398,-71.619,10],["Santa Cruz",-34.639,-71.366,9],["Cáhuil",-34.482,-72.01,12],["Paredones",-34.648,-71.899,10],["Llico",-34.764,-72.079,12],["Vichuquén",-34.883,-71.992,10],["Licantén",-34.985,-71.985,10],["Hualañé",-34.975,-71.803,10],["Loanco",-35.59,-72.609,13],["Empedrado",-35.592,-72.278,10],["Cauquenes",-35.967,-72.322,8],["Tregualemu",-36.01,-72.77,13],["Pullay",-36.024,-72.775,13],["Quirihue",-36.28,-72.541,10]];
+map.createPane("lab").style.zIndex=590;map.getPane("lab").style.pointerEvents="none";
+function names(){const p=map.getPane("lab"),z=map.getZoom(),tz=Math.round(z),b=map.getBounds().pad(.05),box=[],out=[];p.style.opacity=1;
+  const put=(n,ll,left,draw,cl)=>{if(!b.contains(ll))return;const q=map.latLngToContainerPoint(ll),w=n.length*7+4,g=z>=9.5?19:12,x=left?q.x-w-g:draw?q.x+g:q.x-w/2,y=q.y-9;
+    if(box.some(o=>x<o[0]+o[2]+3&&x+w+3>o[0]&&y<o[1]+17&&y+17>o[1]))return;box.push([x,y,w]);if(!draw)return;const l=map.containerPointToLayerPoint([left?x+w:x,y]);out.push(`<div class="tn ${cl}" style="transform:translate(${l.x}px,${l.y}px)${left?" translateX(-100%)":""}">${n}</div>`)};
+  if(z>=10.5)[...SP].sort((x,y)=>(y.i===S.sel)-(x.i===S.sel)).forEach(s=>put(s.n.split(",")[0],[s.lat,s.lon],1,1,"sp"));
+  TOWN.forEach(t=>put(t[0],[t[1],t[2]],0,tz<t[3],""));p.className="leaflet-pane leaflet-lab-pane"+(S.sat?" sat":"");p.innerHTML=out.join("")}
 const RAMP={h:[[0,"#d9f0ee"],[1,"#8fd0cf"],[2,"#3fa3a8"],[3,"#14747d"],[4,"#5b4a8a"],[6,"#a12b6b"]],p:[[5,"#e6efe9"],[8,"#a7d3c6"],[11,"#4c9fa6"],[14,"#22618f"],[18,"#4a2a7a"]],w:[[0,"#eef4ee"],[12,"#b9dcc4"],[25,"#f0cf72"],[40,"#e27b3c"],[60,"#a62a33"]]};
 const LEG={h:["Altura en mar abierto","0","3","6 m"],p:["Período","5","12","18 s"],w:["Viento","0","30","60 km/h"]};
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
@@ -905,7 +915,7 @@ let last=0;function flow(t){requestAnimationFrame(flow);if(!G||still.matches||do
   for(const p of P){const q=map.containerPointToLatLng([p[0],p[1]]),a=samp(w?G.wd:G.d,q.lat,q.lng,S.h,1),v=samp(w?G.w:G.p,q.lat,q.lng,S.h);if(a==null||++p[2]>70){p[0]=Math.random()*c.width;p[1]=Math.random()*c.height;p[2]=0;continue}
     const u=w?.2+v/16:v/11,nx=p[0]-Math.sin(a)*u,ny=p[1]+Math.cos(a)*u;g.moveTo(p[0],p[1]);g.lineTo(nx,ny);p[0]=nx;p[1]=ny}
   g.stroke();g.restore()}
-map.on("moveend resize",()=>{field();pins()});map.on("zoomstart",()=>cv.forEach(c=>c.style.opacity=0));map.on("zoomend",()=>cv.forEach(c=>c.style.opacity=1));
+map.on("moveend resize",()=>{field();pins();names()});names();map.on("zoomstart",()=>{map.getPane("lab").style.opacity=0});map.on("zoomstart",()=>cv.forEach(c=>c.style.opacity=0));map.on("zoomend",()=>cv.forEach(c=>c.style.opacity=1));
 requestAnimationFrame(flow);
 
 // ---------- interfaz ----------
@@ -938,7 +948,7 @@ function detail(){const s=SP[S.sel],c=F[s.i][S.h],k=S.h/24|0,sd=D.w[s.i].daily,f
   <h3><label for="ex">Ajustar exposición: <span id="exv">${Math.round((S.adj[s.i]??s.e)*100)}%</span></label></h3><input id="ex" type="range" min="30" max="140" step="5" value="${Math.round((S.adj[s.i]??s.e)*100)}" style="width:min(100%,360px);height:36px;accent-color:var(--hot)"><p class="sub">Si suele entrar más chico o más grande de lo que ves aquí, corrígelo. Queda guardado en este navegador.</p>
   <div class="lnk"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}">Cómo llegar</a><a target="_blank" rel="noopener" href="https://www.windy.com/${s.lat}/${s.lon}?waves,${s.lat},${s.lon},10">Ver en Windy</a>${s.c?'<a target="_blank" rel="noopener" href="https://lineup.surf/es/spots/chile">Cámaras en Lineup</a>':""}</div>`;
   const ch=$("chart");if(keep!=null)ch.scrollLeft=keep;else ch.scrollLeft=X(S.h)-120}
-function pick(i,h){S.sel=i;if(h!=null){S.h=h;$("hr").value=h}render();$("side").scrollTop=0;map.setView([SP[i].lat,SP[i].lon],Math.max(map.getZoom(),10.5));if(innerWidth<=820)$("side").scrollIntoView()}
+function pick(i,h){S.sel=i;if(h!=null){S.h=h;$("hr").value=h}render();$("side").scrollTop=0;map.setView([SP[i].lat,SP[i].lon],Math.max(map.getZoom(),10.5));names();if(innerWidth<=820)$("side").scrollIntoView()}
 const setH=h=>{S.h=clamp(h,0,167);$("hr").value=S.h;tick();pins();field();S.sel==null?rows():detail()};
 const ic=p=>$("play").innerHTML=`<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">${p?'<path d="M3 2h4v14H3zM11 2h4v14h-4z"/>':'<path d="M4 1l13 8-13 8z"/>'}</svg>`;ic(0);
 const stop=()=>{clearInterval(timer);timer=null;ic(0);$("play").setAttribute("aria-label","Animar pronóstico")};
@@ -947,10 +957,10 @@ let raf=0;$("hr").oninput=e=>{if(!D)return;stop();const v=+e.target.value;cancel
 $("days").onclick=e=>{const b=e.target.closest("button");if(b){stop();const k=+b.dataset.k;setH(k?k*24+(S.h%24):NOW)}};
 $("lvl").onclick=e=>{const v=+e.target.dataset.v;if(v&&D){S.lvl=v;save("lvl",v);recalc();render(true)}};
 $("uni").onclick=e=>{const v=e.target.dataset.v;if(v&&D){S.uni=v;save("uni",v);render(true)}};
-$("lay").onclick=e=>{const v=e.target.dataset.v;if(!v)return;if(v=="sat"){S.sat=!S.sat;save("sat",S.sat);map.removeLayer(S.sat?base:sat);(S.sat?sat:base).addTo(map)}else{S.lay=v;save("lay",v)}press("lay",S.lay);$("lay").lastElementChild.setAttribute("aria-pressed",S.sat);field()};
+$("lay").onclick=e=>{const v=e.target.dataset.v;if(!v)return;if(v=="sat"){S.sat=!S.sat;save("sat",S.sat);map.removeLayer(S.sat?base:sat);(S.sat?sat:base).addTo(map)}else{S.lay=v;save("lay",v)}press("lay",S.lay);$("lay").lastElementChild.setAttribute("aria-pressed",S.sat);field();names()};
 $("ref").onclick=async e=>{e.target.disabled=true;e.target.textContent="Actualizando";await get(true);e.target.disabled=false;e.target.textContent="Actualizar"};
 $("side").addEventListener("click",e=>{const st=e.target.closest(".star");if(st){const i=+st.dataset.f;S.fav=S.fav.includes(i)?S.fav.filter(x=>x!=i):[...S.fav,i];save("fav",S.fav);return rows()}
-  if(e.target.id=="bk"){S.sel=null;$("side").innerHTML="";map.fitBounds([[-36.25,-72.9],[-32.05,-70.9]]);return render(true)}
+  if(e.target.id=="bk"){S.sel=null;$("side").innerHTML="";map.fitBounds([[-36.25,-72.9],[-32.05,-70.9]],{paddingBottomRight:[0,84]});return render(true)}
   const g=e.target.closest("[data-i]");if(g)return pick(+g.dataset.i,g.dataset.h&&+g.dataset.h);const h=e.target.closest("[data-h]");if(h){stop();setH(+h.dataset.h)}});
 $("side").addEventListener("input",e=>{if(e.target.id=="q"){S.q=e.target.value;rows()}if(e.target.id=="ex")$("exv").textContent=e.target.value+"%"});
 $("side").addEventListener("change",e=>{const t=e.target;if(t.id=="sec"){S.sec=t.value;rows()}if(t.id=="sort"){S.sort=t.value;save("sort",S.sort);rows()}if(t.id=="ex"){S.adj[S.sel]=t.value/100;save("adj",S.adj);recalc();render()}});
