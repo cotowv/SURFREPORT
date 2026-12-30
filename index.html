@@ -708,6 +708,8 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);min
 .best button{border:0;background:var(--soft);border-radius:10px;padding:12px;text-align:left;display:grid;gap:2px;align-content:start}
 .best b{font-size:18px;line-height:1.1;font-stretch:88%}.best span{font-size:14px;color:var(--mut)}.best .big{font-size:27px;font-weight:750;font-stretch:80%;color:var(--ink);line-height:1.1}
 h2{font-size:20px;line-height:1.15;font-stretch:88%}
+.vw{background:var(--soft);margin:10px 0 2px;border:1px solid var(--line)}.vw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}[hidden]{display:none!important}
+.se{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}.se>.chip{width:52px;height:48px;font-size:19px}.se h3{margin:0;font-size:19px;font-stretch:88%}.se p,.ab p{margin:4px 0;max-width:68ch;font-size:15px}.ab h3{margin:0 0 4px}.ws{gap:4px;margin:8px 0;max-width:420px}.ws button{border:0;height:46px;font-size:16px;line-height:1.1;border-radius:7px}.ws small{font-size:13px;font-weight:500}.ws button[aria-pressed=true]{outline:3px solid var(--hot);outline-offset:1px}.mini{margin-top:8px;padding:0;border:0}.in{text-align:left;color:inherit;border:0;background:none;padding:0;font-weight:700;text-decoration:underline;font-size:15px}
 .filt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
 .filt input,.filt select{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px;flex:1 1 150px}
 .chip{display:inline-grid;place-items:center;border-radius:7px;font-weight:750;font-variant-numeric:tabular-nums}
@@ -749,7 +751,7 @@ details{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}summar
 <main><section id="mapw" aria-label="Mapa"><div id="map"></div>
  <div class="lay" id="lay" role="group" aria-label="Capa del mapa"><button data-v="h">Olas</button><button data-v="p">Período</button><button data-v="w">Viento</button><button data-v="sat">Satélite</button></div>
  <div class="leg" id="leg"></div></section>
-<section id="side"><div class="msg">Cargando pronóstico de 51 spots…</div></section></main>
+<section id="side"><div class="msg">Cargando pronóstico de 52 spots…</div></section></main>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -759,64 +761,75 @@ details{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}summar
 <script>{
 const COAST=[[-37.493,-73.597],[-37.447,-73.601],[-37.428,-73.605],[-37.413,-73.612],[-37.363,-73.673],[-37.347,-73.68],[-37.325,-73.677],[-37.29,-73.655],[-37.268,-73.648],[-37.202,-73.644],[-37.184,-73.637],[-37.167,-73.619],[-37.155,-73.608],[-37.153,-73.594],[-37.158,-73.579],[-37.173,-73.565],[-37.184,-73.558],[-37.187,-73.547],[-37.189,-73.543],[-37.207,-73.504],[-37.206,-73.479],[-37.207,-73.468],[-37.216,-73.464],[-37.226,-73.468],[-37.234,-73.468],[-37.243,-73.461],[-37.241,-73.45],[-37.228,-73.428],[-37.236,-73.403],[-37.234,-73.389],[-37.228,-73.363],[-37.224,-73.32],[-37.214,-73.284],[-37.192,-73.237],[-37.16,-73.209],[-37.076,-73.173],[-37.027,-73.173],[-37.01,-73.176],[-37.001,-73.18],[-36.991,-73.18],[-36.984,-73.176],[-36.969,-73.165],[-36.961,-73.158],[-36.951,-73.158],[-36.834,-73.144],[-36.809,-73.151],[-36.794,-73.165],[-36.783,-73.187],[-36.775,-73.209],[-36.763,-73.198],[-36.751,-73.187],[-36.741,-73.173],[-36.734,-73.158],[-36.746,-73.151],[-36.736,-73.133],[-36.718,-73.126],[-36.707,-73.155],[-36.677,-73.129],[-36.665,-73.126],[-36.65,-73.133],[-36.633,-73.129],[-36.615,-73.122],[-36.598,-73.119],[-36.618,-73.093],[-36.687,-73.09],[-36.714,-73.072],[-36.719,-73.054],[-36.721,-73.036],[-36.719,-73.018],[-36.714,-73.003],[-36.702,-72.989],[-36.691,-72.982],[-36.655,-72.982],[-36.648,-72.978],[-36.64,-72.975],[-36.633,-72.967],[-36.628,-72.964],[-36.621,-72.96],[-36.615,-72.96],[-36.608,-72.964],[-36.593,-72.971],[-36.577,-72.985],[-36.572,-72.989],[-36.528,-72.989],[-36.522,-72.985],[-36.517,-72.982],[-36.515,-72.971],[-36.518,-72.964],[-36.525,-72.96],[-36.532,-72.96],[-36.535,-72.957],[-36.532,-72.942],[-36.523,-72.931],[-36.51,-72.924],[-36.456,-72.906],[-36.437,-72.895],[-36.422,-72.881],[-36.414,-72.877],[-36.378,-72.874],[-36.366,-72.867],[-36.344,-72.852],[-36.327,-72.841],[-36.307,-72.834],[-36.287,-72.827],[-36.265,-72.823],[-36.196,-72.838],[-36.179,-72.838],[-36.169,-72.831],[-36.155,-72.813],[-36.142,-72.809],[-36.132,-72.813],[-36.111,-72.823],[-36.101,-72.823],[-36.081,-72.82],[-36.051,-72.798],[-36.029,-72.791],[-36.018,-72.791],[-36.008,-72.791],[-35.998,-72.795],[-35.988,-72.805],[-35.978,-72.802],[-35.968,-72.795],[-35.953,-72.78],[-35.883,-72.687],[-35.867,-72.672],[-35.846,-72.665],[-35.819,-72.611],[-35.811,-72.597],[-35.77,-72.582],[-35.73,-72.586],[-35.691,-72.6],[-35.608,-72.651],[-35.586,-72.654],[-35.566,-72.647],[-35.552,-72.633],[-35.498,-72.539],[-35.49,-72.528],[-35.448,-72.507],[-35.419,-72.489],[-35.404,-72.492],[-35.39,-72.492],[-35.377,-72.489],[-35.363,-72.481],[-35.351,-72.467],[-35.345,-72.445],[-35.335,-72.431],[-35.313,-72.427],[-35.289,-72.424],[-35.269,-72.42],[-35.25,-72.413],[-35.233,-72.399],[-35.208,-72.363],[-35.169,-72.287],[-35.145,-72.255],[-35.117,-72.229],[-35.081,-72.215],[-35.041,-72.204],[-34.909,-72.193],[-34.885,-72.186],[-34.867,-72.175],[-34.85,-72.157],[-34.83,-72.147],[-34.784,-72.132],[-34.779,-72.125],[-34.76,-72.103],[-34.75,-72.096],[-34.733,-72.093],[-34.678,-72.064],[-34.659,-72.057],[-34.57,-72.053],[-34.507,-72.042],[-34.485,-72.042],[-34.45,-72.053],[-34.428,-72.057],[-34.404,-72.049],[-34.391,-72.031],[-34.381,-72.01],[-34.37,-71.995],[-34.355,-71.988],[-34.335,-71.988],[-34.254,-71.988],[-34.212,-71.995],[-34.198,-72.006],[-34.181,-72.021],[-34.163,-72.028],[-34.141,-72.017],[-34.092,-71.974],[-34.075,-71.959],[-34.039,-71.945],[-34.023,-71.931],[-34.009,-71.905],[-33.997,-71.905],[-33.984,-71.905],[-33.974,-71.905],[-33.965,-71.902],[-33.945,-71.877],[-33.911,-71.859],[-33.827,-71.837],[-33.788,-71.815],[-33.778,-71.808],[-33.773,-71.801],[-33.771,-71.794],[-33.764,-71.787],[-33.761,-71.776],[-33.761,-71.754],[-33.757,-71.743],[-33.742,-71.725],[-33.734,-71.707],[-33.72,-71.689],[-33.698,-71.671],[-33.656,-71.653],[-33.634,-71.646],[-33.612,-71.646],[-33.578,-71.646],[-33.568,-71.646],[-33.562,-71.643],[-33.546,-71.628],[-33.541,-71.625],[-33.501,-71.643],[-33.435,-71.707],[-33.389,-71.707],[-33.379,-71.704],[-33.371,-71.697],[-33.366,-71.689],[-33.364,-71.675],[-33.359,-71.671],[-33.347,-71.671],[-33.325,-71.671],[-33.302,-71.675],[-33.285,-71.686],[-33.268,-71.697],[-33.246,-71.707],[-33.168,-71.722],[-33.155,-71.725],[-33.114,-71.751],[-33.102,-71.761],[-33.087,-71.743],[-33.085,-71.689],[-33.072,-71.679],[-33.06,-71.679],[-33.048,-71.671],[-33.036,-71.668],[-33.028,-71.661],[-33.02,-71.646],[-33.018,-71.639],[-33.02,-71.632],[-33.02,-71.592],[-33.016,-71.581],[-33.009,-71.574],[-33.003,-71.567],[-32.984,-71.563],[-32.964,-71.553],[-32.954,-71.553],[-32.944,-71.556],[-32.932,-71.556],[-32.922,-71.549],[-32.908,-71.527],[-32.896,-71.52],[-32.873,-71.517],[-32.852,-71.527],[-32.83,-71.538],[-32.805,-71.545],[-32.795,-71.549],[-32.785,-71.549],[-32.773,-71.542],[-32.77,-71.531],[-32.77,-71.509],[-32.766,-71.502],[-32.746,-71.495],[-32.726,-71.502],[-32.711,-71.506],[-32.699,-71.466],[-32.685,-71.455],[-32.665,-71.448],[-32.643,-71.445],[-32.597,-71.448],[-32.574,-71.455],[-32.535,-71.477],[-32.516,-71.47],[-32.499,-71.455],[-32.484,-71.441],[-32.472,-71.441],[-32.427,-71.43],[-32.41,-71.427],[-32.4,-71.419],[-32.395,-71.412],[-32.386,-71.409],[-32.369,-71.412],[-32.342,-71.445],[-32.339,-71.452],[-32.336,-71.463],[-32.332,-71.466],[-32.331,-71.466],[-32.315,-71.466],[-32.278,-71.477],[-32.266,-71.481],[-32.251,-71.495],[-32.239,-71.513],[-32.226,-71.531],[-32.206,-71.542],[-32.194,-71.545],[-32.16,-71.542],[-32.148,-71.538],[-32.126,-71.527],[-32.084,-71.527],[-31.978,-71.509],[-31.961,-71.513],[-31.951,-71.52],[-31.941,-71.527],[-31.93,-71.527],[-31.917,-71.527],[-31.907,-71.524],[-31.9,-71.513],[-31.895,-71.506],[-31.89,-71.502],[-31.87,-71.506],[-31.838,-71.538],[-31.824,-71.538],[-31.805,-71.52],[-31.79,-71.513],[-31.775,-71.517],[-31.608,-71.563],[-31.591,-71.571],[-31.518,-71.571],[-31.444,-71.592],[-31.42,-71.61],[-31.203,-71.646],[-31.171,-71.668],[-31.15,-71.668],[-31.069,-71.653],[-31.022,-71.65]];
 const SEC=["Pichidangui a Papudo","Cachagua a Ventanas","Ritoque a Viña del Mar","Quintay a Santo Domingo","Matanzas a Topocalma","Pichilemu y alrededores","Iloca a Chanco","Pelluhue a Cobquecura"];
+const INFO=[
+["Combina bahías protegidas con playas abiertas en pocos kilómetros. Pichidangui y Papudo reciben menos mar; La Ballena lo recibe casi directo.","Mar grande: Pichidangui o Papudo. Mar chico: La Ballena.","Viento sur en Los Molles y Pichicuy, que miran hacia ese lado."],
+["Es el sector más amable para aprender, con playas largas de arena y escuelas en Maitencillo. Cachagua recibe más fuerza y El Clarón es una izquierda resguardada del viento sur.","Mar chico a mediano y poco viento, temprano en la mañana.","Mar grande: las playas de arena tienden a cerrar."],
+["Tiene opciones para casi cualquier mar cerca de Viña. Ritoque es de lo más expuesto de la zona; La Boca y Playa Amarilla, en Concón, son de las más protegidas.","Mar chico: Ritoque o Reñaca. Mar grande: La Boca de Concón.","Viento sur o suroeste en Ritoque."],
+["Costa muy variada: Algarrobo y El Quisco miran al noroeste y quedan resguardados, mientras Tunquén, Isla Negra y El Tabo reciben el swell de frente.","Viento sur o mar grande: El Quisco y Algarrobo.","Viento suroeste en Tunquén, Isla Negra, El Tabo y Las Cruces."],
+["Puertecillo es una izquierda larga sobre arena y Matanzas mira al noroeste, así que aguanta mejor el viento sur. Topocalma y Tumán son abiertas y con más fuerza.","Swell del suroeste de período largo y poco viento, a primera hora.","Tardes ventosas: la zona es famosa por su viento."],
+["Reúne varias de las izquierdas más conocidas de Chile. Punta de Lobos y La Puntilla miran al noroeste: el swell del suroeste dobla en la punta y el viento sur molesta menos.","Swell del suroeste ordenado y marea baja. Para empezar, La Puntilla.","Mar grande en Cáhuil y Playa Hermosa, que están muy abiertas."],
+["Playas extensas y abiertas, con menos gente que Pichilemu o Maitencillo. Loanco tiene una ola pesada sobre roca, solo para expertos.","Mar chico a mediano, viento del este o en calma.","Mar grande: hay poco resguardo."],
+["Izquierdas largas y expuestas, con agua más fría. Curanipe y Buchupureo miran al noroeste y son las más resguardadas del viento sur; Pullay y La Rinconada suelen ser más suaves.","Swell del suroeste con período largo. Buchupureo, con marea baja.","Mar grande en Tregualemu y Cobquecura si no tienes experiencia."]];
 // nombre, sector, lat, lon, orientación (° hacia el mar), exposición, tipo, ola, fondo, nivel mínimo, marea preferida, cámara en lineup.surf
 const SP=[
-["Pichidangui",0,-32.128,-71.525,285,.65,"playa","Derecha e izquierda","Arena",1,""],
-["Los Molles",0,-32.237,-71.513,285,.75,"playa","Derecha e izquierda","Banco de arena",1,""],
-["Pichicuy",0,-32.343,-71.457,280,.7,"playa","Derecha e izquierda","Arena",1,""],
+["Pichidangui",0,-32.1225,-71.5147,275,0.6,"playa","Derecha e izquierda","Arena",1,""],
+["Los Molles",0,-32.2377,-71.5077,200,0.75,"playa","Derecha e izquierda","Banco de arena",1,""],
+["Pichicuy",0,-32.3445,-71.4513,218,0.8,"playa","Derecha e izquierda","Arena",1,""],
 ["Salinas de Pullally",0,-32.41,-71.4115,305,.9,"boca","Izquierda","Desembocadura",2,""],
-["Papudo",0,-32.506,-71.45,310,.6,"arrecife","Derecha e izquierda","Roca",2,""],
-["Cachagua",1,-32.585,-71.456,265,.9,"playa","Derecha e izquierda","Arena",2,""],
-["El Abanico, Maitencillo",1,-32.638,-71.432,265,.95,"playa","Derecha e izquierda","Arena",1,"",1],
-["Aguas Blancas, Maitencillo",1,-32.673,-71.444,270,.85,"playa","Derecha e izquierda","Arena",1,"",1],
-["El Clarón, Horcón",1,-32.711,-71.489,290,.9,"punta","Izquierda","Arena y roca",2,"baja"],
-["Ventanas",1,-32.745,-71.489,300,.65,"punta","Derecha e izquierda","Arena",1,""],
-["Ritoque",2,-32.83,-71.531,270,1.05,"playa","Derecha e izquierda","Arena",2,"media-baja"],
-["Punta Piedra, Ritoque",2,-32.872,-71.515,275,1,"playa","Derecha e izquierda","Arena",2,"",1],
-["La Boca, Concón",2,-32.919,-71.513,310,.7,"boca","Derecha e izquierda","Arena, desembocadura",1,"",1],
-["Playa Amarilla, Concón",2,-32.923,-71.526,325,.65,"playa","Derecha e izquierda","Arena",1,""],
-["Reñaca",2,-32.97,-71.547,285,.9,"playa","Derecha e izquierda","Arena",2,"media-baja",1],
-["Las Salinas, Viña",2,-32.99,-71.548,300,.65,"punta","Izquierda","Arena y roca",2,""],
-["Los Marineros, Viña",2,-33.001,-71.551,290,.75,"playa","Derecha e izquierda","Arena",1,""],
-["Quintay",3,-33.18,-71.69,270,1,"playa","Derecha e izquierda","Arena",2,""],
-["Tunquén",3,-33.285,-71.662,260,1.05,"playa","Derecha e izquierda","Arena",3,""],
-["Mirasol, Algarrobo",3,-33.326,-71.652,275,.85,"playa","Derecha e izquierda","Arena",2,""],
-["El Mejoral, Algarrobo",3,-33.36,-71.676,290,.85,"arrecife","Izquierda","Roca",3,""],
-["El Quisco",3,-33.396,-71.697,300,.65,"punta","Izquierda","Arena y roca",1,"",1],
-["Isla Negra",3,-33.443,-71.686,265,1,"playa","Derecha e izquierda","Arena y roca",3,""],
-["La Castilla, El Tabo",3,-33.46,-71.668,265,.95,"playa","Derecha e izquierda","Arena",2,""],
-["Las Cruces",3,-33.495,-71.633,270,.85,"banco","Izquierda","Banco de arena",2,""],
-["Playa Grande, Cartagena",3,-33.535,-71.607,270,.85,"playa","Derecha e izquierda","Arena",2,""],
-["Santo Domingo",3,-33.624,-71.633,270,1,"playa","Derecha e izquierda","Arena",2,""],
-["La Boca, Navidad",4,-33.918,-71.843,305,.85,"boca","Derecha e izquierda","Arena, desembocadura",2,""],
-["Matanzas",4,-33.96,-71.877,305,.9,"punta","Izquierda","Arena y roca",1,"",1],
-["Pupuya, La Vega",4,-33.979,-71.888,285,.95,"playa","Derecha e izquierda","Arena y roca",2,"",1],
-["Puertecillo",4,-34.072,-71.945,300,.95,"punta","Izquierda","Arena",2,"media-baja"],
-["Tumán",4,-34.093,-71.969,280,1,"playa","Derecha e izquierda","Arena",2,""],
-["Topocalma",4,-34.113,-71.981,280,1.05,"playa","Derecha e izquierda","Arena",3,""],
-["La Puntilla, Pichilemu",5,-34.381,-72.017,310,.85,"punta","Izquierda","Arena",1,"baja",1],
-["Infiernillo, Pichilemu",5,-34.397,-72.027,285,1,"punta","Izquierda","Arena y rocas",2,"baja",1],
-["Playa Hermosa, Pichilemu",5,-34.412,-72.031,275,1.05,"playa","Derecha e izquierda","Arena",2,""],
-["Punta de Lobos",5,-34.424,-72.044,295,1.1,"punta","Izquierda","Arena y rocas",2,"baja",1],
-["Cáhuil",5,-34.48,-72.027,270,1.05,"playa","Derecha e izquierda","Arena",3,""],
+["Papudo",0,-32.5045,-71.444,320,0.6,"arrecife","Derecha e izquierda","Roca",2,""],
+["Cachagua",1,-32.5894,-71.4483,225,0.9,"playa","Derecha e izquierda","Arena",2,""],
+["El Abanico, Maitencillo",1,-32.638,-71.432,268,0.95,"playa","Derecha e izquierda","Arena",1,"",1],
+["Aguas Blancas, Maitencillo",1,-32.673,-71.444,278,0.85,"playa","Derecha e izquierda","Arena",1,"",1],
+["El Clarón, Horcón",1,-32.7105,-71.489,340,0.75,"punta","Izquierda","Arena y roca",2,"baja"],
+["Ventanas",1,-32.7479,-71.4852,262,0.7,"punta","Derecha e izquierda","Arena",1,""],
+["Ritoque",2,-32.8358,-71.5224,242,1.05,"playa","Derecha e izquierda","Arena",2,"media-baja"],
+["Punta Piedra, Ritoque",2,-32.8706,-71.512,262,1,"playa","Derecha e izquierda","Arena",2,"",1],
+["La Boca, Concón",2,-32.9158,-71.5101,300,0.7,"boca","Derecha e izquierda","Arena, desembocadura",1,"",1],
+["Playa Amarilla, Concón",2,-32.9225,-71.526,315,0.65,"playa","Derecha e izquierda","Arena",1,""],
+["Reñaca",2,-32.97,-71.547,262,0.9,"playa","Derecha e izquierda","Arena",2,"media-baja",1],
+["Las Salinas, Viña",2,-32.99,-71.5475,285,0.65,"punta","Izquierda","Arena y roca",2,""],
+["Los Marineros, Viña",2,-33.001,-71.5505,283,0.75,"playa","Derecha e izquierda","Arena",1,""],
+["Quintay",3,-33.1764,-71.685,265,0.9,"playa","Derecha e izquierda","Arena",2,""],
+["Tunquén",3,-33.285,-71.662,242,1.05,"playa","Derecha e izquierda","Arena",3,""],
+["Mirasol, Algarrobo",3,-33.326,-71.652,268,0.85,"playa","Derecha e izquierda","Arena",2,""],
+["El Mejoral, Algarrobo",3,-33.36,-71.676,325,0.75,"arrecife","Izquierda","Roca",3,""],
+["El Quisco",3,-33.3945,-71.6965,320,0.65,"punta","Izquierda","Arena y roca",1,"",1],
+["Isla Negra",3,-33.443,-71.686,222,1,"playa","Derecha e izquierda","Arena y roca",3,""],
+["La Castilla, El Tabo",3,-33.4583,-71.6697,218,0.95,"playa","Derecha e izquierda","Arena",2,""],
+["Las Cruces",3,-33.5023,-71.6236,212,0.9,"banco","Izquierda","Banco de arena",2,""],
+["Playa Grande, Cartagena",3,-33.535,-71.604,265,0.85,"playa","Derecha e izquierda","Arena",2,""],
+["Santo Domingo",3,-33.624,-71.633,278,1,"playa","Derecha e izquierda","Arena",2,""],
+["La Boca, Navidad",4,-33.9194,-71.849,290,0.85,"boca","Derecha e izquierda","Arena, desembocadura",2,""],
+["Matanzas",4,-33.96,-71.877,318,0.85,"punta","Izquierda","Arena y roca",1,"",1],
+["Pupuya, La Vega",4,-33.979,-71.8846,272,1,"playa","Derecha e izquierda","Arena y roca",2,"",1],
+["Puertecillo",4,-34.072,-71.945,298,0.95,"punta","Izquierda","Arena",2,"media-baja"],
+["Tumán",4,-34.0987,-71.9776,272,1,"playa","Derecha e izquierda","Arena",2,""],
+["Topocalma",4,-34.113,-71.981,283,1.05,"playa","Derecha e izquierda","Arena",3,""],
+["La Puntilla, Pichilemu",5,-34.381,-72.017,320,0.8,"punta","Izquierda","Arena",1,"baja",1],
+["Infiernillo, Pichilemu",5,-34.397,-72.027,288,1,"punta","Izquierda","Arena y rocas",2,"baja",1],
+["Playa Hermosa, Pichilemu",5,-34.412,-72.031,280,1.05,"playa","Derecha e izquierda","Arena",2,""],
+["Punta de Lobos",5,-34.424,-72.044,315,1.1,"punta","Izquierda","Arena y rocas",2,"baja",1],
+["Cáhuil",5,-34.48,-72.027,255,1.05,"playa","Derecha e izquierda","Arena",3,""],
 ["Bucalemu",5,-34.643,-72.048,285,.85,"playa","Derecha e izquierda","Arena",2,""],
-["Iloca",6,-34.933,-72.188,275,.95,"playa","Derecha e izquierda","Arena",2,""],
-["Constitución",6,-35.325,-72.433,290,1,"playa","Izquierda","Arena y roca",2,""],
-["Los Pellines",6,-35.49,-72.5,285,1,"playa","Derecha e izquierda","Arena",2,""],
-["Loanco, Santos del Mar",6,-35.59,-72.615,290,1.05,"arrecife","Izquierda","Roca",3,""],
-["Chanco",6,-35.737,-72.59,280,1,"playa","Derecha e izquierda","Arena",2,""],
-["Pelluhue",7,-35.802,-72.573,285,.95,"playa","Derecha e izquierda","Arena",2,""],
-["Curanipe",7,-35.843,-72.64,310,.85,"punta","Izquierda","Arena",2,""],
-["Tregualemu",7,-36,-72.78,295,1.05,"boca","Izquierda","Roca y arena",3,""],
-["Pullay",7,-36.024,-72.784,300,.9,"punta","Izquierda","Arena",1,""],
-["Buchupureo",7,-36.074,-72.795,305,1,"punta","Izquierda","Arena, desembocadura",2,"baja"],
-["La Rinconada",7,-36.115,-72.803,300,.95,"punta","Izquierda","Arena",1,""],
-["Cobquecura",7,-36.133,-72.803,275,1,"playa","Derecha e izquierda","Arena",3,""]
+["Iloca",6,-34.933,-72.183,272,0.95,"playa","Derecha e izquierda","Arena",2,""],
+["Constitución",6,-35.3275,-72.4355,305,1,"playa","Izquierda","Arena y roca",2,""],
+["Los Pellines",6,-35.4788,-72.5137,300,1,"playa","Derecha e izquierda","Arena",2,""],
+["Loanco, Santos del Mar",6,-35.5837,-72.6262,305,1.05,"arrecife","Izquierda","Roca",3,""],
+["Chanco",6,-35.741,-72.575,255,1,"playa","Derecha e izquierda","Arena",2,""],
+["Pelluhue",7,-35.802,-72.57,295,0.95,"playa","Derecha e izquierda","Arena",2,""],
+["Curanipe",7,-35.843,-72.64,325,0.85,"punta","Izquierda","Arena",2,""],
+["Tregualemu",7,-36.0118,-72.7774,280,1.05,"boca","Izquierda","Roca y arena",3,""],
+["Pullay",7,-36.024,-72.779,270,0.9,"punta","Izquierda","Arena",1,""],
+["Buchupureo",7,-36.0768,-72.7984,315,1,"punta","Izquierda","Arena, desembocadura",2,"baja"],
+["La Rinconada",7,-36.115,-72.8092,262,0.95,"punta","Izquierda","Arena",1,""],
+["Cobquecura",7,-36.133,-72.804,258,1,"playa","Derecha e izquierda","Arena",3,""],
+// Los nuevos van siempre al final: favoritos y ajustes se guardan por posición.
+["La Ballena",0,-32.27,-71.4735,240,1,"playa","Derecha e izquierda","Arena",2,""]
 ].map((a,i)=>({i,n:a[0],s:a[1],lat:a[2],lon:a[3],f:a[4],e:a[5],t:a[6],o:a[7],b:a[8],l:a[9],m:a[10],c:a[11]}));
 const LV=["","principiante","intermedio","avanzado"],BAND=[0,[.35,.6,1.1,1.7],[.6,1,2,3],[.9,1.6,3.6,5.5]];
 const $=i=>document.getElementById(i),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),rad=Math.PI/180;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem("olas."+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem("olas."+k,JSON.stringify(v))}catch{}};
-const S={lvl:load("lvl",2),uni:load("uni","m"),lay:load("lay","h"),sat:load("sat",false),fav:load("fav",[]),adj:load("adj",{}),sort:load("sort","best"),sec:"",q:"",h:0,sel:null};
+const S={lvl:load("lvl",2),uni:load("uni","m"),lay:load("lay","h"),sat:load("sat",false),fav:load("fav",[]),adj:load("adj",{}),sort:load("sort","best"),vw:load("vw","sp"),sec:"",q:"",h:0,sel:null};
 let D=null,G=null,NOW=0,F=[],timer=null,stamp=0;
 
 // ---------- modelo de rompiente ----------
@@ -846,6 +859,41 @@ const lit=h=>{const d=D.w[0].daily,k=h/24|0,a=+d.sunrise[k].slice(11,13),b=+d.su
 function recalc(){F=SP.map(s=>Array.from({length:168},(_,h)=>calc(s,h)));
   SP.forEach((s,i)=>{s.day=Array.from({length:7},(_,k)=>{let b=null;for(let h=k*24;h<k*24+24;h++)if(F[i][h]&&lit(h)&&h>=NOW&&(!b||F[i][h].sc>b.sc))b={sc:F[i][h].sc,h};return b})})}
 
+// Explica la nota: qué suma y qué resta en ese spot y a esa hora
+function why(s,c,h=S.h){const up=[],dn=[],B=BAND[S.lvl],v=Math.round(c.ws)+" km/h";
+  if(c.hb<B[0]*.75)dn.push("ola muy chica para tu nivel");else if(c.hb<B[1]*.9)dn.push("algo chica para tu nivel");else if(c.hb<=B[2])up.push("tamaño ideal para tu nivel");else dn.push(c.hb>B[3]*.9?"demasiado grande para tu nivel":"algo grande para tu nivel");
+  if(c.ws<7)up.push("casi sin viento");else if(c.on<-.5)(c.ws>32?dn:up).push(c.ws>32?`viento offshore muy fuerte (${v})`:`viento offshore de ${v}, que ordena la ola`);else if(c.on<.35)(c.ws<15?up:dn).push(c.ws<15?`viento cruzado suave (${v})`:`viento cruzado de ${v}`);else dn.push(c.ws<13?`brisa onshore (${v})`:`viento onshore de ${v}, que la desordena`);
+  if(c.T>=13)up.push(`período largo (${c.T.toFixed(0)} s), con fuerza`);else if(c.T>=10)up.push(`buen período (${c.T.toFixed(0)} s)`);else dn.push(`período corto (${c.T.toFixed(0)} s), poca fuerza`);
+  if(s.m){const t=D.m[s.i].hourly.sea_level_height_msl,k=h-h%24,d=t.slice(k,k+24).filter(x=>x!=null),p=(c.tide-Math.min(...d))/(Math.max(...d)-Math.min(...d)||1);p<=.5?up.push("marea a favor"):dn.push(`marea alta, y aquí funciona mejor con marea ${s.m}`)}
+  if(s.l>S.lvl)dn.unshift("exige nivel "+LV[s.l]);return{up,dn}}
+const cap=x=>x&&x[0].toUpperCase()+x.slice(1);
+const phr=w=>(w.up.length?`<p><b>A favor:</b> ${w.up.join(", ")}.</p>`:"")+(w.dn.length?`<p><b>En contra:</b> ${w.dn.join(", ")}.</p>`:"");
+const about=i=>`<p>${INFO[i][0]}</p><p><b>Mejor con:</b> ${INFO[i][1]}</p><p><b>Ojo con:</b> ${INFO[i][2]}</p>`;
+
+// Reporte diario del sector: reglas fijas aplicadas al pronóstico
+const hrs=k=>Array.from({length:24},(_,i)=>k*24+i).filter(h=>lit(h)&&h>=NOW);
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+function bestOf(i,k,l){const o=S.lvl;S.lvl=l;let b=null;for(const s of SP)if(s.s==i)for(const h of hrs(k)){const c=l==o?F[s.i][h]:calc(s,h);if(c&&(!b||c.sc>b.c.sc))b={s,h,c}}S.lvl=o;return b}
+function board(l,b){if(l==1)return b<.95?"softboard o longboard de 8'0 a 9'0, estable y con harto volumen":b<1.3?"softboard de 7'6 a 8'6, idealmente con instructor":"ninguna: con este tamaño es mejor mirar o tomar una clase en una playa protegida";
+  if(l==2)return b<.7?"longboard o una fish ancha, para aprovechar poca ola":b<1.25?"fish de 5'8 a 6'2 o mid-length cerca de 7'0":b<1.95?"shortboard con buen volumen o mid-length de 6'6 a 7'2":"step-up de 6'6 a 6'10, solo si ya te mueves cómodo en este tamaño";
+  return b<.9?"fish o tabla corta ancha para mar chico":b<1.75?"tu shortboard de todos los días":b<2.6?"step-up de 6'2 a 6'8, con más remada":"gun de 7'0 o más, y no entrar solo"}
+const suitOf=t=>t>=18?"3/2":t>=15?"4/3":"4/3 o 5/4 con botines";
+function report(i,k){const H=hrs(k),b=H.length?bestOf(i,k,S.lvl):null;if(!b)return{sc:-1,html:"<p>Ya no quedan horas de luz hoy. Elige otro día arriba.</p>"};
+  const sp=SP.filter(s=>s.s==i),{s,h,c}=b,mx=t=>Math.max(...sp.map(x=>F[x.i][t]?.sc??0));let a=h,z=h;while(lit(a-1)&&a-1>=H[0]&&mx(a-1)>=c.sc-1.2)a--;while(z+1<168&&lit(z+1)&&mx(z+1)>=c.sc-1.2)z++;
+  const at=sp.map(x=>({s:x,c:F[x.i][h]})).filter(x=>x.c).sort((x,y)=>x.c.hb-y.c.hb),lo=at[0],hi=at[at.length-1],size=d=>avg(sp.flatMap(x=>Array.from({length:12},(_,t)=>F[x.i][d*24+7+t]?.hb).filter(v=>v!=null)));
+  const now=size(k),pr=k?now/size(k-1)-1:0,tr=!k?"":pr>.12?" El mar sube respecto del día anterior.":pr<-.12?" El mar baja respecto del día anterior.":" Se mantiene parecido al día anterior.";
+  const wn=(x,y)=>{const v=sp.flatMap(q=>Array.from({length:y-x+1},(_,t)=>F[q.i][k*24+x+t]).filter(Boolean));return{w:avg(v.map(q=>q.ws)),on:avg(v.map(q=>q.on))}},am=wn(7,11),pm=wn(14,18),ty=w=>w.w<7?"casi en calma":`${Math.round(w.w)} km/h ${w.on<-.35?"offshore":w.on<.35?"cruzado":"onshore"}`;
+  const D0=c.sw[0],sec=c.sw[1],v=c.sc>=8?"Día para ir: hay una ventana muy buena.":c.sc>=6?"Buen día si llegas a la hora correcta.":c.sc>=4?"Día regular: se puede surfear, sin grandes expectativas.":"No vale el viaje, salvo que ya estés ahí.";
+  const wind=pm.w>am.w+5?`En promedio, la mañana trae ${ty(am)} y en la tarde sube a ${ty(pm)}, así que conviene madrugar.`:am.w>pm.w+5?`En promedio, la mañana parte con ${ty(am)} y en la tarde afloja a ${ty(pm)}.`:`El viento cambia poco: ${ty(am)} en la mañana y ${ty(pm)} en la tarde.`;
+  const alt=at.filter(x=>x.s!=s&&x.c.sc>=6).sort((x,y)=>y.c.sc-x.c.sc)[0],w=why(s,c,h),lk=(q,t)=>`<button class="in" data-i="${q.i}" data-h="${t}">${q.n}</button>`;
+  const big=hi.c.hb>2.2?`En ${hi.s.n} la ola puede pasar los ${S.uni=="m"?"2 m":"7 pies"}: hay corriente y fuerza, no es para principiantes.`:c.ws>28?"El viento es fuerte: cuida la deriva al remar.":"";
+  return{sc:c.sc,html:`<p><b>${v}</b> Entra swell del ${card(D0.d)} de ${ht(D0.H)} ${S.uni=="m"?"m":"pies"} con ${D0.T.toFixed(0)} segundos${sec&&sec.b>D0.b*.6?`, ${Math.abs(((sec.d-D0.d+540)%360)-180)>35?"cruzado con":"acompañado de"} otro del ${card(sec.d)} de ${sec.T.toFixed(0)} segundos`:""}.${tr} A la mejor hora, la ola va de ${rng(lo.c.hb)} en ${lo.s.n}, lo más chico, a ${rng(hi.c.hb)} en ${hi.s.n}, lo más grande.</p>
+  <p><b>Cuándo:</b> ${a==z?"cerca de las "+hh(h):`entre ${hh(a)} y ${hh(z)}`}, con el mejor momento a las ${hh(h)}. ${wind}</p>
+  <p><b>Dónde:</b> ${lk(s,h)}${w.up.length?", por "+w.up.join(", "):""}.${w.dn.length?` Resta: ${w.dn.join(", ")}.`:""}${alt?` Segunda opción: ${lk(alt.s,h)}.`:""}</p>
+  <p><b>Tabla:</b> ${board(S.lvl,c.hb)}. <b>Traje:</b> ${c.sea==null?"sin dato de agua":suitOf(c.sea)+`, agua a ${c.sea.toFixed(0)} °C`}.</p>
+  <p><b>Por nivel:</b> ${[1,2,3].map(l=>{const q=bestOf(i,k,l);return `${LV[l]}, ${q&&q.c.sc>=4?`${lk(q.s,q.h)} a las ${hh(q.h)}`:"mejor esperar otro día"}`}).join("; ")}.</p>${big?`<p><b>Precaución:</b> ${big}</p>`:""}`}}
+const wkS=i=>`<div class="wk ws">${Array.from({length:7},(_,k)=>{const m=Math.max(-1,...SP.filter(s=>s.s==i&&s.day[k]).map(s=>s.day[k].sc));return `<button data-d="${k}" class="chip ${m<0?"":cls(m)}" aria-label="${dn(k,1)}: ${m<0?"sin datos":m.toFixed(1)}" aria-pressed="${k==(S.h/24|0)}"><small>${k?dn(k).slice(0,3):"Hoy"}</small>${m<0?"":Math.round(m)}</button>`}).join("")}</div>`;
+
 // ---------- datos ----------
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const chunk=async url=>{const host=new URL(url).host;let err;for(const w of [0,1500,4000]){await wait(w);let r;
@@ -857,14 +905,15 @@ const q=(host,pts,v,x="")=>`https://${host}.open-meteo.com/v1/${host=="api"?"for
 const today=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"America/Santiago"});
 const setNow=()=>{NOW=clamp(+new Date().toLocaleString("en-GB",{timeZone:"America/Santiago",hour:"2-digit",hour12:false}).slice(0,2)%24,0,167)};
 async function get(force){
-  const c=load("cache",null);let warn="";
+  const c=load("cache52",null);let warn="";
+  try{localStorage.removeItem("olas.cache")}catch{}
   if(!force&&c&&c.day==today()&&Date.now()-c.at<36e5){D=c.D;stamp=c.at}
   else try{const pts=SP.map(s=>[s.lat,s.lon]);
     const [m,w]=await Promise.all([chunk(q("marine-api",pts,"swell_wave_height,swell_wave_direction,swell_wave_period,secondary_swell_wave_height,secondary_swell_wave_direction,secondary_swell_wave_period,wave_height,sea_surface_temperature,sea_level_height_msl")),
       chunk(q("api",pts,"wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m,weather_code","&daily=sunrise,sunset&wind_speed_unit=kmh"))]);
-    D={m,w};stamp=Date.now();save("cache",{at:stamp,day:today(),D})}
+    D={m,w};stamp=Date.now();save("cache52",{at:stamp,day:today(),D})}
   catch(e){if(c&&c.day==today()){D=c.D;stamp=c.at;warn="Sin conexión con el servidor. Estás viendo datos guardados."}
-    else if(!D){$("side").innerHTML='<div class="msg"><h2>No pude traer el pronóstico</h2><p>Lo intenté tres veces. Si tienes un bloqueador de anuncios o una VPN, desactívalo para esta página. En una red de empresa, prueba con los datos del celular. En una vista previa de archivo tampoco carga.</p><p class="sub" id="er"></p><button class="back" id="again" style="margin:12px 0 0">Reintentar</button></div>';$("er").textContent=e.message;$("again").onclick=()=>{$("side").innerHTML='<div class="msg">Cargando pronóstico de 51 spots…</div>';get(true)};return}
+    else if(!D){$("side").innerHTML='<div class="msg"><h2>No pude traer el pronóstico</h2><p>Lo intenté tres veces. Si tienes un bloqueador de anuncios o una VPN, desactívalo para esta página. En una red de empresa, prueba con los datos del celular. En una vista previa de archivo tampoco carga.</p><p class="sub" id="er"></p><button class="back" id="again" style="margin:12px 0 0">Reintentar</button></div>';$("er").textContent=e.message;$("again").onclick=()=>{$("side").innerHTML='<div class="msg">Cargando pronóstico de 52 spots…</div>';get(true)};return}
     else warn="No se pudo actualizar. Se mantienen los datos anteriores."}
   S.warn=warn;setNow();if(!S.init){S.h=NOW;S.init=1}
   $("hr").value=S.h;recalc();render(true);
@@ -886,7 +935,7 @@ function pins(){const z=map.getZoom();SP.forEach((s,i)=>{const c=F[i]?.[S.h];if(
   mk[i].setIcon(L.divIcon({className:"",iconSize:[k,k],html:`<div class="pin ${cls(c.sc)}${sel?" sel":""}" style="width:${k}px;height:${k}px">${k==30?Math.round(c.sc):""}</div>`})).setZIndexOffset(sel?1e4:c.sc*100).setTooltipContent(`<b>${s.n}</b><br>${lab(c.sc)}, ${rng(c.hb)}`)})}
 // Pueblos y ciudades: nombre, lat, lon, nivel de zoom desde el que el propio mapa ya lo rotula. En orden de prioridad.
 const TOWN=[["Santiago",-33.45,-70.66,0],["Valparaíso",-33.04,-71.63,0],["Rancagua",-34.17,-70.74,0],["Talca",-35.43,-71.67,0],["Curicó",-34.98,-71.24,0],
-["San Antonio",-33.595,-71.607,8],["Constitución",-35.333,-72.412,8],["Pichilemu",-34.383,-72,10],["Cobquecura",-36.133,-72.794,10],["Pichidangui",-32.14,-71.529,12],["Papudo",-32.508,-71.444,10],["Matanzas",-33.961,-71.873,13],["Curanipe",-35.845,-72.634,12],["Iloca",-34.943,-72.186,13],["Algarrobo",-33.37,-71.677,10],["Maitencillo",-32.66,-71.438,12],["Viña del Mar",-33.025,-71.552,9],["Concón",-32.922,-71.516,10],["Quintero",-32.786,-71.532,9],["Bucalemu",-34.643,-72.037,13],["Buchupureo",-36.074,-72.777,13],["Chanco",-35.737,-72.533,10],["Pelluhue",-35.815,-72.576,10],["Navidad",-33.955,-71.832,10],["Los Vilos",-31.913,-71.5,9],["Los Molles",-32.234,-71.513,12],["La Ligua",-32.452,-71.231,9],["Zapallar",-32.554,-71.458,11],["Puchuncaví",-32.726,-71.415,10],["Cachagua",-32.58,-71.452,11],["Pichicuy",-32.341,-71.456,12],["Longotoma",-32.384,-71.363,12],["Horcón",-32.717,-71.49,12],["Reñaca",-32.983,-71.544,12],["Quintay",-33.195,-71.696,12],["Casablanca",-33.317,-71.403,10],["Tunquén",-33.265,-71.646,13],["El Quisco",-33.398,-71.694,10],["Isla Negra",-33.44,-71.673,12],["El Tabo",-33.455,-71.667,10],["Las Cruces",-33.495,-71.624,11],["Cartagena",-33.554,-71.608,10],["Santo Domingo",-33.636,-71.627,10],["Melipilla",-33.689,-71.215,9],["Rapel",-33.944,-71.737,12],["Pupuya",-34.004,-71.853,13],["Litueche",-34.117,-71.726,10],["Puertecillo",-34.08,-71.938,13],["Marchigüe",-34.398,-71.619,10],["Santa Cruz",-34.639,-71.366,9],["Cáhuil",-34.482,-72.01,12],["Paredones",-34.648,-71.899,10],["Llico",-34.764,-72.079,12],["Vichuquén",-34.883,-71.992,10],["Licantén",-34.985,-71.985,10],["Hualañé",-34.975,-71.803,10],["Loanco",-35.59,-72.609,13],["Empedrado",-35.592,-72.278,10],["Cauquenes",-35.967,-72.322,8],["Tregualemu",-36.01,-72.77,13],["Pullay",-36.024,-72.775,13],["Quirihue",-36.28,-72.541,10]];
+["San Antonio",-33.595,-71.607,8],["Constitución",-35.333,-72.412,8],["Pichilemu",-34.383,-72,10],["Cobquecura",-36.133,-72.794,10],["Pichidangui",-32.14,-71.529,12],["Papudo",-32.508,-71.444,10],["Matanzas",-33.961,-71.873,13],["Curanipe",-35.845,-72.634,12],["Iloca",-34.943,-72.186,13],["Algarrobo",-33.37,-71.677,10],["Maitencillo",-32.66,-71.438,12],["Viña del Mar",-33.025,-71.552,9],["Concón",-32.922,-71.516,10],["Quintero",-32.786,-71.532,9],["Bucalemu",-34.643,-72.037,13],["Buchupureo",-36.074,-72.777,13],["Chanco",-35.737,-72.533,10],["Pelluhue",-35.815,-72.576,10],["Navidad",-33.955,-71.832,10],["Los Vilos",-31.913,-71.5,9],["Los Molles",-32.234,-71.513,12],["La Ballena",-32.2819,-71.4687,13],["La Ligua",-32.452,-71.231,9],["Zapallar",-32.554,-71.458,11],["Puchuncaví",-32.726,-71.415,10],["Cachagua",-32.58,-71.452,11],["Pichicuy",-32.341,-71.456,12],["Longotoma",-32.384,-71.363,12],["Horcón",-32.717,-71.49,12],["Reñaca",-32.983,-71.544,12],["Quintay",-33.195,-71.696,12],["Casablanca",-33.317,-71.403,10],["Tunquén",-33.265,-71.646,13],["El Quisco",-33.398,-71.694,10],["Isla Negra",-33.44,-71.673,12],["El Tabo",-33.455,-71.667,10],["Las Cruces",-33.495,-71.624,11],["Cartagena",-33.554,-71.608,10],["Santo Domingo",-33.636,-71.627,10],["Melipilla",-33.689,-71.215,9],["Rapel",-33.944,-71.737,12],["Pupuya",-34.004,-71.853,13],["Litueche",-34.117,-71.726,10],["Puertecillo",-34.08,-71.938,13],["Marchigüe",-34.398,-71.619,10],["Santa Cruz",-34.639,-71.366,9],["Cáhuil",-34.482,-72.01,12],["Paredones",-34.648,-71.899,10],["Llico",-34.764,-72.079,12],["Vichuquén",-34.883,-71.992,10],["Licantén",-34.985,-71.985,10],["Hualañé",-34.975,-71.803,10],["Loanco",-35.59,-72.609,13],["Empedrado",-35.592,-72.278,10],["Cauquenes",-35.967,-72.322,8],["Tregualemu",-36.01,-72.77,13],["Pullay",-36.024,-72.775,13],["Quirihue",-36.28,-72.541,10]];
 map.createPane("lab").style.zIndex=590;map.getPane("lab").style.pointerEvents="none";
 function names(){const p=map.getPane("lab"),z=map.getZoom(),tz=Math.round(z),b=map.getBounds().pad(.05),box=[],out=[];p.style.opacity=1;
   const put=(n,ll,left,draw,cl)=>{if(!b.contains(ll))return;const q=map.latLngToContainerPoint(ll),w=n.length*7+4,g=z>=9.5?19:12,x=left?q.x-w-g:draw?q.x+g:q.x-w/2,y=q.y-9;
@@ -925,26 +974,31 @@ function render(full){if(!D)return;press("lvl",S.lvl);press("uni",S.uni);press("
   if(full)$("days").innerHTML=Array.from({length:7},(_,k)=>`<button data-k="${k}">${k?dn(k).replace(/ (.*)/,'<em> $1</em>'):"Hoy"}</button>`).join("");
   tick();pins();field();S.sel==null?list(full):detail()}
 const row=s=>{const c=F[s.i][S.h];if(!c)return"";const fv=S.fav.includes(s.i),d=c.sw[0];return `<div class="row" data-i="${s.i}"><span class="chip ${cls(c.sc)}" title="${lab(c.sc)}">${c.sc.toFixed(1)}</span><button class="nm">${s.n}<small>${s.l>S.lvl?"Exige nivel "+LV[s.l]:SEC[s.s]}</small></button><div class="num"><span class="v">${rng(c.hb)}</span><small>${lab(c.sc)}</small></div><div class="hp num"><span class="v">${arr(d.d)} ${d.T.toFixed(0)} s</span><small>del ${card(d.d)}</small></div><div class="hw num"><span class="v">${arr(c.wd)} ${Math.round(c.ws)} km/h</span><small>${c.wt}</small></div><div class="wk">${s.day.map(b=>b?`<span class="chip ${cls(b.sc)}">${Math.round(b.sc)}</span>`:"<span></span>").join("")}</div><button class="star" data-f="${s.i}" aria-pressed="${fv}" aria-label="Favorito ${s.n}"><svg width="22" height="22" viewBox="0 0 24 24" fill="${fv?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" style="vertical-align:middle"><path d="M12 3l2.8 5.8 6.2.9-4.500 4.400 1.100 6.300L12 17.400 6.400 20.400l1.100-6.300L3 9.700l6.200-.9z"/></svg></button></div>`};
-function rows(){let a=SP.filter(s=>(S.sec===""||(S.sec=="fav"?S.fav.includes(s.i):s.s==S.sec))&&norm(s.n).includes(norm(S.q)));
-  if(S.sort=="best")a=[...a].sort((x,y)=>(F[y.i][S.h]?.sc??-1)-(F[x.i][S.h]?.sc??-1));
-  $("rows").innerHTML=`<div class="row head"><span>Nota</span><span>Spot</span><span>Ola en la rompiente</span><span class="hp">Swell</span><span class="hw">Viento</span><div class="wk">${Array.from({length:7},(_,k)=>`<span>${k?dn(k).slice(0,2):"Hoy"}</span>`).join("")}</div><span></span></div>`+(a.length?a.map((s,j)=>(S.sort!="best"&&(!j||a[j-1].s!=s.s)?`<div class="sec">${SEC[s.s]}</div>`:"")+row(s)).join(""):`<p class="msg">${S.sec=="fav"?"Aún no tienes favoritos. Márcalos con la estrella.":"Ningún spot coincide."}</p>`)}
+function sectors(){const k=S.h/24|0,key=[k,S.lvl,S.uni,stamp].join();if(S.key==key&&$("rows").querySelector(".se"))return;S.key=key;
+  const a=SEC.map((n,i)=>({n,i,...report(i,k)})).sort((x,y)=>y.sc-x.sc);
+  $("rows").innerHTML=`<h2 style="margin-top:14px">Reporte por sector, ${dn(k,1)}</h2><p class="sub" style="font-size:14px;margin-top:4px">Para nivel ${LV[S.lvl]}. Ordenado de mejor a peor. Toca un día para cambiarlo. Es un análisis automático del pronóstico, no lo escribe una persona. Las medidas de tabla son una guía para un adulto de unos 75 kg: súbelas si pesas más.</p>`+a.map(x=>`<article class="se"><span class="chip ${x.sc<0?"":cls(x.sc)}">${x.sc<0?"":x.sc.toFixed(1)}</span><div><h3>${x.n}</h3>${wkS(x.i)}${x.html}<details class="mini"><summary>Sobre este sector</summary>${about(x.i)}</details></div></article>`).join("")}
+function rows(){press("vw",S.vw);$("fl").hidden=S.vw=="sec";if(S.vw=="sec")return sectors();let a=SP.filter(s=>(S.sec===""||(S.sec=="fav"?S.fav.includes(s.i):s.s==S.sec))&&norm(s.n).includes(norm(S.q)));
+  a.sort((x,y)=>x.s-y.s||y.lat-x.lat);if(S.sort=="best")a=[...a].sort((x,y)=>(F[y.i][S.h]?.sc??-1)-(F[x.i][S.h]?.sc??-1));
+  const top=S.sec!==""&&S.sec!="fav"?`<div class="msg ab"><h3>Por qué ir: ${SEC[S.sec]}</h3>${about(S.sec)}<h3 style="margin-top:12px">Reporte del ${dn(S.h/24|0,1)}</h3>${wkS(+S.sec)}${report(+S.sec,S.h/24|0).html}</div>`:"";$("rows").innerHTML=top+`<div class="row head"><span>Nota</span><span>Spot</span><span>Ola en la rompiente</span><span class="hp">Swell</span><span class="hw">Viento</span><div class="wk">${Array.from({length:7},(_,k)=>`<span>${k?dn(k).slice(0,2):"Hoy"}</span>`).join("")}</div><span></span></div>`+(a.length?a.map((s,j)=>(S.sort!="best"&&(!j||a[j-1].s!=s.s)?`<div class="sec">${SEC[s.s]}</div><p class="sub">${INFO[s.s][0]}</p>`:"")+row(s)).join(""):`<p class="msg">${S.sec=="fav"?"Aún no tienes favoritos. Márcalos con la estrella.":"Ningún spot coincide."}</p>`)}
 const norm=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function list(full){if(full||!$("rows")){const pool=SP.flatMap(s=>s.day.map(b=>b&&{s,...b})).filter(Boolean).sort((a,b)=>b.sc-a.sc),best=[],used=new Set;for(const b of pool){if(used.has(b.s.s))continue;used.add(b.s.s);best.push(b);if(best.length==3)break}
   $("side").innerHTML=(S.warn?`<div class="msg">${S.warn}</div>`:"")+`<h2>Las mejores ventanas de la semana, nivel ${LV[S.lvl]}</h2><div class="best">${best.map(b=>{const c=F[b.s.i][b.h];return `<button data-i="${b.s.i}" data-h="${b.h}"><b>${b.s.n}</b><span>${b.h<24?"Hoy":dn(b.h/24|0)}, ${hh(b.h)}</span><span class="big num">${rng(c.hb)}</span><span>${lab(c.sc)} (${c.sc.toFixed(1)}), ${c.sw[0].T.toFixed(0)} s, ${c.wt.toLowerCase()}</span></button>`}).join("")}</div>
-  <h2>Todos los spots a la hora elegida</h2><div class="filt"><input id="q" type="search" placeholder="Buscar playa" aria-label="Buscar playa"><select id="sec" aria-label="Sector"><option value="">Todos los sectores</option><option value="fav">Mis favoritos</option>${SEC.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select><select id="sort" aria-label="Orden"><option value="best">Mejores primero</option><option value="geo">De norte a sur</option></select></div><div id="rows"></div>
-  <details><summary>Cómo se calcula la nota</summary><p>La nota va de 0 (rojo, malo) a 10 (verde, muy bueno), con amarillo en el medio. Combina el tamaño para tu nivel, el viento según la orientación de la playa, el período del swell y la marea cuando el spot tiene una preferida. Los siete cuadros muestran la mejor nota con luz de cada día.</p><p>El tamaño en la rompiente es una estimación propia a partir del swell en mar abierto, moderada con un factor general. La orientación y la exposición de cada playa son aproximadas: puedes ajustar la exposición en la ficha del spot. El modelo tiene celdas de varios kilómetros, por lo que playas vecinas comparten datos de base. No considera bancos de arena ni corrientes.</p><p>La marea viene de un modelo de unos 8 km y es referencial. Para seguridad, revisa los avisos de marejadas de la Armada y mira el mar antes de entrar.</p><p>Datos: Open-Meteo, uso no comercial. Actualizado ${new Date(stamp).toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"})}.</p></details>`;
+  <h2>A la hora elegida</h2><div class="seg vw" id="vw" role="group" aria-label="Ver por"><button data-v="sp">Por spot</button><button data-v="sec">Reporte por sector</button></div><div class="filt" id="fl"><input id="q" type="search" placeholder="Buscar playa" aria-label="Buscar playa"><select id="sec" aria-label="Sector"><option value="">Todos los sectores</option><option value="fav">Mis favoritos</option>${SEC.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select><select id="sort" aria-label="Orden"><option value="best">Mejores primero</option><option value="geo">De norte a sur</option></select></div><div id="rows"></div>
+  <details><summary>Cómo se calcula la nota</summary><p>La nota va de 0 (rojo, malo) a 10 (verde, muy bueno), con amarillo en el medio. Combina el tamaño para tu nivel, el viento según la orientación de la playa, el período del swell y la marea cuando el spot tiene una preferida. Los siete cuadros muestran la mejor nota con luz de cada día.</p><p>El tamaño en la rompiente es una estimación propia a partir del swell en mar abierto, moderada con un factor general. La orientación se midió sobre imagen satelital y la exposición es aproximada: puedes ajustar la exposición en la ficha del spot. El modelo tiene celdas de varios kilómetros, por lo que playas vecinas comparten datos de base. No considera bancos de arena ni corrientes.</p><p>La marea viene de un modelo de unos 8 km y es referencial. Para seguridad, revisa los avisos de marejadas de la Armada y mira el mar antes de entrar.</p><p>Datos: Open-Meteo, uso no comercial. Actualizado ${new Date(stamp).toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"})}.</p></details>`;
   $("q").value=S.q;$("sec").value=S.sec;$("sort").value=S.sort}rows()}
 function detail(){const s=SP[S.sel],c=F[s.i][S.h],k=S.h/24|0,sd=D.w[s.i].daily,f=F[s.i];if(!c)return;
-  const suit=c.sea>=18?"3/2":c.sea>=15?"4/3":"4/3 o 5/4 con botines",W=Math.max(620,$("side").clientWidth-36),X=h=>h/168*W,mx=Math.max(2,...f.map(x=>x?x.hb*1.15:0)),bw=W/56,tl=D.m[s.i].hourly.sea_level_height_msl,ty=v=>206-(v+1)/2*40;
+  const suit=suitOf(c.sea),W=Math.max(620,$("side").clientWidth-36),X=h=>h/168*W,mx=Math.max(2,...f.map(x=>x?x.hb*1.15:0)),bw=W/56,tl=D.m[s.i].hourly.sea_level_height_msl,ty=v=>206-(v+1)/2*40;
   const keep=$("chart")?.scrollLeft;
   const bars=[];for(let h=1;h<168;h+=3){const x=f[h];if(!x)continue;const H=x.hb*1.15/mx*92;bars.push(`<g data-h="${h}" style="cursor:pointer"><rect x="${X(h-1)}" y="0" width="${bw}" height="214" fill="transparent"/><rect x="${X(h-1)+1}" y="${118-H}" width="${bw-2}" height="${H}" rx="2" style="fill:var(--r${cls(x.sc)[1]})" opacity="${lit(h)?1:.4}"/><title>${dn(h/24|0)} ${hh(h)}: ${rng(x.hb)}, ${lab(x.sc)}, viento ${Math.round(x.ws)} km/h ${x.wt.toLowerCase()}</title>${(h-1)%6==0?`<g transform="translate(${X(h-1)+bw},136) rotate(${(x.wd+180)%360})" style="color:${x.on>.35&&x.ws>=7?"var(--r0)":"var(--ink)"}"><path d="M0-6l4 11-4-2.500-4 2.500z" fill="currentColor"/></g>`:""}</g>`)}
   const ex=[];for(let h=k*24;h<k*24+24;h++)if(h&&h<167&&tl[h]!=null&&((tl[h]>tl[h-1]&&tl[h]>=tl[h+1])||(tl[h]<tl[h-1]&&tl[h]<=tl[h+1])))ex.push(`${tl[h]>tl[h-1]?"alta":"baja"} ${hh(h)}`);
   $("side").innerHTML=`<button class="back" id="bk">Volver a la lista</button><div class="dh"><span class="chip ${cls(c.sc)}">${c.sc.toFixed(1)}</span><div><h2>${s.n}</h2><p class="sub" style="font-size:15px">${lab(c.sc)}, ${dn(k,1)} a las ${hh(S.h)}. ${SEC[s.s]}</p></div></div>
+  <div class="msg ab"><h3>Por qué esta nota</h3>${phr(why(s,c))}</div>
   <div class="kpi num"><div><b>${rng(c.hb)}</b><span>Cara de la ola, estimada</span></div><div><b>${arr(c.wd)} ${Math.round(c.ws)} km/h</b><span>${c.wt}, del ${card(c.wd)}, rachas ${Math.round(c.g)}</span></div><div><b>${c.tide==null?"s/d":(c.tide>=.05?"+":"")+(Math.round(c.tide*10)/10+0).toFixed(1).replace("-0.0","0.0")+" m "+(c.up?"subiendo":"bajando")}</b><span>Marea: ${ex.join(", ")||"sin datos"}</span></div><div><b>${c.sea==null?"s/d":c.sea.toFixed(0)+" °C"}</b><span>Agua, traje ${suit}. Aire ${Math.round(c.air)} °C</span></div>
   ${c.sw.map((x,i)=>`<div><b>${arr(x.d)} ${ht(x.H)} ${S.uni=="m"?"m":"pies"}, ${x.T.toFixed(0)} s</b><span>${i?"Swell secundario":"Swell principal"}, del ${card(x.d)} (${Math.round(x.d)}°)</span></div>`).join("")}<div><b>${sd.sunrise[k].slice(11)}</b><span>Sale el sol</span></div><div><b>${sd.sunset[k].slice(11)}</b><span>Se pone el sol</span></div></div>
   <h3>Siete días: tamaño, viento y marea</h3><div class="sc" id="chart"><svg width="${W}" height="236" role="img" aria-label="Pronóstico de siete días">${[0,1,2,3,4,5,6].map(d=>`<path d="M${X(d*24)} 0V214" stroke="var(--line)"/><text x="${X(d*24)+5}" y="231">${d?dn(d):"Hoy"}</text>`).join("")}<path d="M0 118H${W}" stroke="var(--line)"/><text x="4" y="13">${ht(mx)} ${S.uni=="m"?"m":"pies"}</text><polyline fill="none" stroke="var(--sea)" stroke-width="2" points="${tl.map((v,h)=>v==null?"":X(h)+","+ty(v)).join(" ")}" style="stroke:var(--tide)"/>${bars.join("")}<path d="M${X(S.h+.5)} 0V214" stroke="var(--hot)" stroke-width="2" pointer-events="none"/></svg></div><p class="sub">Barras: altura, con el color de la nota. Flechas: hacia dónde sopla el viento; rojas si es onshore. Línea: marea. Toca para cambiar la hora.</p>
   <h3>${dn(k,1)}, cada dos horas</h3><div class="sc"><table class="num"><thead><tr><th>Hora</th><th>Nota</th><th>Ola</th><th>Swell</th><th>Viento</th><th>Rachas</th><th>Marea</th></tr></thead><tbody>${Array.from({length:12},(_,i)=>k*24+i*2).filter(lit).map(h=>{const x=f[h];return x?`<tr data-h="${h}" class="${h==S.h||h==S.h-1?"on":""}"><td>${hh(h)}</td><td><span class="chip ${cls(x.sc)}">${x.sc.toFixed(1)}</span></td><td>${rng(x.hb)}</td><td>${arr(x.sw[0].d)} ${ht(x.sw[0].H)} ${S.uni=="m"?"m":"pies"}, ${x.sw[0].T.toFixed(0)} s</td><td>${arr(x.wd)} ${Math.round(x.ws)} ${x.wt}</td><td>${Math.round(x.g)}</td><td>${x.tide==null?"":x.tide.toFixed(1)}</td></tr>`:""}).join("")}</tbody></table></div>
   <h3>El spot</h3><p>${s.o}. Fondo: ${s.b.toLowerCase()}. Desde nivel ${LV[s.l]}. Mira al ${card(s.f)}, por lo que el viento ideal viene del ${card((s.f+180)%360)}.${s.m?" Funciona mejor con marea "+s.m+".":""}</p>
+  <h3>El sector: ${SEC[s.s]}</h3><div class="ab">${about(s.s)}<h3 style="margin-top:14px">Reporte del ${dn(k,1)}</h3>${report(s.s,k).html}</div>
   <h3><label for="ex">Ajustar exposición: <span id="exv">${Math.round((S.adj[s.i]??s.e)*100)}%</span></label></h3><input id="ex" type="range" min="30" max="140" step="5" value="${Math.round((S.adj[s.i]??s.e)*100)}" style="width:min(100%,360px);height:36px;accent-color:var(--hot)"><p class="sub">Si suele entrar más chico o más grande de lo que ves aquí, corrígelo. Queda guardado en este navegador.</p>
   <div class="lnk"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}">Cómo llegar</a><a target="_blank" rel="noopener" href="https://www.windy.com/${s.lat}/${s.lon}?waves,${s.lat},${s.lon},10">Ver en Windy</a>${s.c?'<a target="_blank" rel="noopener" href="https://lineup.surf/es/spots/chile">Cámaras en Lineup</a>':""}</div>`;
   const ch=$("chart");if(keep!=null)ch.scrollLeft=keep;else ch.scrollLeft=X(S.h)-120}
@@ -960,6 +1014,8 @@ $("uni").onclick=e=>{const v=e.target.dataset.v;if(v&&D){S.uni=v;save("uni",v);r
 $("lay").onclick=e=>{const v=e.target.dataset.v;if(!v)return;if(v=="sat"){S.sat=!S.sat;save("sat",S.sat);map.removeLayer(S.sat?base:sat);(S.sat?sat:base).addTo(map)}else{S.lay=v;save("lay",v)}press("lay",S.lay);$("lay").lastElementChild.setAttribute("aria-pressed",S.sat);field();names()};
 $("ref").onclick=async e=>{e.target.disabled=true;e.target.textContent="Actualizando";await get(true);e.target.disabled=false;e.target.textContent="Actualizar"};
 $("side").addEventListener("click",e=>{const st=e.target.closest(".star");if(st){const i=+st.dataset.f;S.fav=S.fav.includes(i)?S.fav.filter(x=>x!=i):[...S.fav,i];save("fav",S.fav);return rows()}
+  const db=e.target.closest("[data-d]");if(db){stop();const k=+db.dataset.d;return setH(k?k*24+Math.max(8,S.h%24):NOW)}
+  const vb=e.target.closest("#vw button");if(vb){S.vw=vb.dataset.v;S.key="";save("vw",S.vw);return rows()}
   if(e.target.id=="bk"){S.sel=null;$("side").innerHTML="";map.fitBounds([[-36.25,-72.9],[-32.05,-70.9]],{paddingBottomRight:[0,84]});return render(true)}
   const g=e.target.closest("[data-i]");if(g)return pick(+g.dataset.i,g.dataset.h&&+g.dataset.h);const h=e.target.closest("[data-h]");if(h){stop();setH(+h.dataset.h)}});
 $("side").addEventListener("input",e=>{if(e.target.id=="q"){S.q=e.target.value;rows()}if(e.target.id=="ex")$("exv").textContent=e.target.value+"%"});
